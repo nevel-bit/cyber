@@ -1,0 +1,3318 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+.success {
+    color: lime;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: center;
+
+}
+.error {
+    color: red;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: center;
+
+}
+
+body {
+    font-family: 'Orbitron', sans-serif;
+    background: #0f1115;
+    color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #111;
+    padding: 15px 20px;
+}
+
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-left .nav-logo {
+    color: #00ffc3;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    text-shadow: 0 0 6px #00ffc3;
+}
+
+.nav-left .nav-logo:hover {
+    color: #0078ff;
+    text-shadow: 0 0 10px #0078ff;
+}
+
+
+.nav-right .nav-link {
+    color: #00ffc3;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    text-shadow: 0 0 6px #00ffc3;
+}
+
+.nav-right .nav-link:hover {
+    color: #0078ff;
+    text-shadow: 0 0 10px #0078ff;
+}
+
+
+/* Контейнер правой части навигации */
+.nav-right {
+    display: flex;
+    align-items: center; /* центрируем кнопки по вертикали */
+    gap: 10px;           /* промежуток между кнопками */
+}
+
+/* Кнопка Вход */
+.login-btn {
+    background: linear-gradient(90deg, #00ffc3, #0078ff);
+    color: #000;
+    font-weight: bold;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 0 10px #00ffc3;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px #00ffc3, 0 0 5px #0078ff;
+    color: #fff;
+}
+
+/* Контейнер для страниц */
+.container {
+    background: #1a1d24;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.15);
+    max-width: 380px;
+    width: 100%;
+    border: 1px solid #2d2f36;
+    margin: 40px auto;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #00ffc3;
+    text-shadow: 0 0 8px #00ffc3;
+}
+
+/* Формы */
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+form label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 260px; /* ширина как у кнопки */
+    color: #f0f0f0;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+form input, form select {
+    flex: 1;
+    margin-left: 10px;
+    background: #12141a;
+    border: 1px solid #444;
+    color: #f0f0f0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+form input:focus, form select:focus {
+    border-color: #00ffc3;
+    box-shadow: 0 0 5px #00ffc3;
+}
+
+form button {
+    width: 260px; /* ширина как у label */
+    padding: 12px;
+    font-weight: bold;
+    font-size: 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+form button:hover {
+    background-color: #007bff; /* синий цвет при наведении */
+    transform: scale(1.03); /* легкое увеличение для эффекта */
+    box-shadow: 0 0 8px rgba(0,123,255,0.6);
+}
+.success {
+    color: #00ffc3;
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+    text-shadow: 0 0 6px #00ffc3;
+}
+
+/* Меню пользователя */
+.user-menu {
+    position: relative;
+    display: inline-block;
+}
+
+/* Кнопка Пользователь */
+.user-btn {
+    background-color: #1a1d24;  /* фон = главной странице */
+    color: #fff;
+    padding: 4px 15px;           /* компактнее по высоте */
+    line-height: 1.2;
+    border: 1px solid #444;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    width: 160px;
+    font-size: 14px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Выпадающее окно */
+.user-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 100%;             /* ширина = кнопке */
+    background-color: #1a1d24;   /* фон = главной странице */
+    border: 1px solid #444;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+/* Ник пользователя */
+.user-nick {
+    padding: 6px 10px;
+    color: #00ffc3;
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 1px solid #444;
+}
+
+/* Кнопка Выйти */
+.logout-btn {
+    display: block;
+    padding: 4px 15px;            /* совпадает с кнопкой Пользователь */
+    line-height: 1.2;
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    font-size: 14px;
+    background-color: #1a1d24;   /* фон = главной странице */
+    border: none;
+    border-radius: 0 0 6px 6px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+/* Hover для кнопок пользователя и Выйти */
+.user-btn:hover,
+.logout-btn:hover {
+    background-color: #12141a;    /* чуть темнее при наведении */
+    color: #fff;
+}
+
+
+
+
+
+
+
+
+/* Таблица турниров */
+.tournament-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.tournament-table th,
+.tournament-table td {
+    border-bottom: 1px solid #444;
+    padding: 8px;
+    text-align: left;
+}
+
+.tournament-table th {
+    font-weight: bold;
+    color: #00ffc3;
+    text-shadow: 0 0 6px #00ffc3;
+}
+
+.tournament-table td {
+    color: #f0f0f0;
+}
+
+/* Кнопка действия */
+.action-btn {
+    display: inline-block;
+    padding: 8px 12px;
+    background: linear-gradient(90deg, #00ffc3, #0078ff);
+    color: #000;
+    font-weight: bold;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 0 10px #00ffc3;
+    transition: transform 0.2s, box-shadow 0.2s, color 0.2s;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px #00ffc3, 0 0 5px #0078ff;
+    color: #fff;
+}
+
+/* Текст для пустого списка */
+.info-text {
+    text-align: center;
+    color: #00ffc3;
+    font-weight: bold;
+    margin-top: 15px;
+    text-shadow: 0 0 6px #00ffc3;
+}
+
+/* Расширенный контейнер для страниц с таблицей */
+.container.container-wide {
+    max-width: 850px;
+    width: fit-content;        /* ширина под контент */
+}
+
+
+
+
+/* Контейнер для всех команд - убираем фон и рамку */
+.teams-container {
+    width: 80%;
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 0;               /* убираем внутренние отступы контейнера */
+}
+
+/* Заголовок списка команд */
+.teams-container h2 {
+    text-align: center;
+    color: #00ffc3;
+    text-shadow: 0 0 8px #00ffc3;
+    margin-bottom: 20px;
+}
+
+/* Список команд с вертикальным скроллом */
+.teams-container .teams-list {
+    max-height: 500px;       /* высота с прокруткой */
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Блок отдельной команды */
+.teams-container .team-block {
+    background: #12141a;     /* фон самого блока команды */
+    border: 2px solid #00ffc3;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 0 10px #00ffc3;
+}
+
+/* Заголовок команды */
+.teams-container .team-block h3 {
+    text-align: center;
+    color: #00ffc3;
+    font-size: 1.2em;
+    margin: 0 0 10px 0;
+}
+
+/* Таблица внутри команды */
+.teams-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+/* Заголовки и ячейки таблицы */
+.teams-container th, 
+.teams-container td {
+    border: 1px solid #2d2f36;
+    padding: 8px;
+    text-align: center;
+}
+
+/* Заголовки столбцов */
+.teams-container th {
+    font-weight: bold;
+    color: #00ffc3;
+    text-shadow: 0 0 6px #00ffc3;
+}
+
+/* Ячейки игроков */
+.teams-container td {
+    color: #f0f0f0;
+}
+
+
+
+
+
+
+
+/* === СТИЛИ ДЛЯ ТУРНИРНОЙ СЕТКИ === */
+
+/* Контейнер для страниц с сеткой */
+.bracket-container-wide {
+    max-width: 900px;
+    width: 100%;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* Карточка турнира на главной странице */
+.tournament-card {
+    background: linear-gradient(145deg, #1a1d24, #12141a);
+    border: 2px solid #2d2f36;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px 0;
+    transition: all 0.3s ease;
+}
+
+.tournament-card:hover {
+    border-color: #00ffc3;
+    box-shadow: 0 0 20px rgba(0, 255, 195, 0.3);
+    transform: translateY(-5px);
+}
+
+.tournament-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.tournament-name {
+    color: #00ffc3;
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+.tournament-dates {
+    color: #888;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+}
+
+.tournament-stats {
+    display: flex;
+    gap: 20px;
+    margin: 15px 0;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.stat-label {
+    color: #888;
+    font-size: 0.8em;
+}
+
+/* Кнопка просмотра сетки */
+.view-bracket-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: linear-gradient(90deg, #00ffc3, #0078ff);
+    color: #000;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.view-bracket-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px #00ffc3;
+    color: #fff;
+}
+
+/* Форма выбора турнира */
+.bracket-select-form {
+    background: linear-gradient(145deg, #1a1d24, #12141a);
+    border: 2px solid #2d2f36;
+    border-radius: 12px;
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 500px;
+}
+
+.bracket-select-form h3 {
+    text-align: center;
+    color: #00ffc3;
+    margin-bottom: 20px;
+}
+
+.bracket-select-form label {
+    display: block;
+    margin-bottom: 20px;
+    color: #f0f0f0;
+}
+
+.bracket-select-form select {
+    width: 100%;
+    padding: 12px;
+    background: #12141a;
+    border: 1px solid #2d2f36;
+    color: #f0f0f0;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Заголовок страницы сетки */
+.tournament-title {
+    text-align: center;
+    color: #00ffc3;
+    margin-bottom: 20px;
+    /* text-shadow: 0 0 8px #00ffc3; */
+}
+
+/* Информация о турнире */
+.tournament-info-box {
+    background: rgba(18, 20, 26, 0.8);
+    border-radius: 10px;
+    border: 1px solid #2d2f36;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.tournament-stats-large {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.stat-large {
+    text-align: center;
+}
+
+.stat-value-large {
+    color: #00ffc3;
+    font-size: 2em;
+    font-weight: bold;
+}
+
+.stat-label-large {
+    color: #888;
+    font-size: 0.9em;
+}
+
+/* Карточка матча */
+.match-card {
+    background: linear-gradient(145deg, #1a1d24, #12141a);
+    border: 2px solid #2d2f36;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+}
+
+.match-card:hover {
+    border-color: #00ffc3;
+    box-shadow: 0 0 15px rgba(0, 255, 195, 0.2);
+}
+
+.match-header {
+    text-align: center;
+    color: #00ffc3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2d2f36;
+}
+
+/* Команда в матче */
+.match-team {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin: 10px 0;
+    background: rgba(18, 20, 26, 0.8);
+    border-radius: 8px;
+    border: 1px solid #2d2f36;
+    transition: all 0.2s ease;
+}
+
+.match-team.winner {
+    border-color: #00ffc3;
+    background: rgba(0, 255, 195, 0.1);
+    color: #00ffc3;
+}
+
+.match-team.loser {
+    border-color: #ff3b30;
+    background: rgba(255, 59, 48, 0.1);
+    color: #ff3b30;
+}
+
+.team-name {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.team-strength {
+    color: #888;
+    font-size: 0.9em;
+}
+
+/* Разделитель VS */
+.vs-separator {
+    text-align: center;
+    margin: 15px 0;
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* Статус матча */
+.match-status {
+    text-align: center;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.status-pending {
+    color: #ffa500;
+    background: rgba(255, 165, 0, 0.1);
+    border: 1px solid #ffa500;
+}
+
+.status-completed {
+    color: #00ffc3;
+    background: rgba(0, 255, 195, 0.1);
+    border: 1px solid #00ffc3;
+}
+
+/* Команда с автопроходом */
+.bye-team-box {
+    background: rgba(0, 120, 255, 0.1);
+    border: 2px solid #0078ff;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin: 25px auto;
+    max-width: 400px;
+}
+
+.bye-team-title {
+    color: #0078ff;
+    margin-bottom: 10px;
+}
+
+/* Форма сохранения результата */
+.result-form {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed #2d2f36;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #f0f0f0;
+    font-size: 0.9em;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    background: #12141a;
+    border: 1px solid #2d2f36;
+    color: #f0f0f0;
+    border-radius: 6px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* Сообщение об отсутствии турниров */
+.no-tournaments-msg {
+    text-align: center;
+    padding: 40px;
+    color: #ffa500;
+    font-size: 1.2em;
+}
+
+/* Кнопка назад */
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #00ffc3;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    color: #0078ff;
+    text-shadow: 0 0 6px #0078ff;
+}
+
+/* Заголовок раунда */
+.round-title {
+    color: #00ffc3;
+    text-align: center;
+    margin: 30px 0 20px 0;
+    padding: 15px;
+    background: rgba(18, 20, 26, 0.8);
+    border-radius: 8px;
+    border: 1px solid #00ffc3;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .tournament-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .tournament-stats,
+    .tournament-stats-large {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .bracket-container-wide {
+        padding: 0 10px;
+    }
+    
+    .container.container-wide {
+        max-width: 95%;
+    }
+}
+
+
+
+
+/* Стили для страницы выбора турнира */
+.bracket-form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.bracket-form-container label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    color: #f0f0f0;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.bracket-form-container select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: #12141a;
+    border: 1px solid #444;
+    color: #f0f0f0;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+    margin-top: 8px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.bracket-form-container select:focus {
+    border-color: #00ffc3;
+    box-shadow: 0 0 8px #00ffc3;
+}
+
+.bracket-form-container option {
+    padding: 10px;
+    background: #12141a;
+    color: #f0f0f0;
+}
+
+.bracket-form-container button {
+    width: 100%;
+    max-width: 300px;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: linear-gradient(90deg, #00ffc3, #0078ff);
+    color: #000;
+    margin-top: 10px;
+}
+
+.bracket-form-container button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 15px #00ffc3;
+    color: #fff;
+}
+
+
+
+
+
+/* === СТИЛИ ДЛЯ кнопки назад === */
+
+/* Ссылка назад */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 20px;
+    color: #00ffc3;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 8px 15px;
+    background: rgba(0, 255, 195, 0.1);
+    border: 1px solid rgba(0, 255, 195, 0.3);
+    border-radius: 6px;
+}
+
+.back-link:hover {
+    color: #fff;
+    background: rgba(0, 255, 195, 0.2);
+    border-color: #00ffc3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 255, 195, 0.2);
+}
+
+.back-link::before {
+    content: "←";
+    margin-right: 8px;
+    font-weight: bold;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* === СТИЛИ ДЛЯ КЛАССИЧЕСКОЙ ТУРНИРНОЙ СЕТКИ === */
+
+/* Контейнер для турнирной сетки */
+.bracket-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    padding: 20px 0;
+    margin-top: 20px;
+}
+
+.tournament-bracket {
+    display: flex;
+    min-width: 1200px;
+    padding: 20px 0;
+}
+
+/* Раунд турнира */
+.bracket-round {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    min-height: 600px;
+    position: relative;
+}
+
+.round-header {
+    text-align: center;
+    color: #00ffc3;
+    padding: 10px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-shadow: 0 0 6px #00ffc3;
+    border-bottom: 2px solid #00ffc3;
+}
+
+/* Матч в сетке */
+.bracket-match {
+    margin: 20px 0;
+    position: relative;
+    min-height: 120px;
+}
+
+.match-container {
+    background: linear-gradient(145deg, #1a1d24, #12141a);
+    border: 2px solid #2d2f36;
+    border-radius: 8px;
+    width: 200px;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+.match-container:hover {
+    border-color: #00ffc3;
+    box-shadow: 0 0 15px rgba(0, 255, 195, 0.3);
+    transform: translateY(-3px);
+}
+
+.match-container.winner {
+    border-color: #00ffc3;
+    background: rgba(0, 255, 195, 0.05);
+}
+
+/* Команда в матче */
+.bracket-team {
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #2d2f36;
+    min-height: 50px;
+}
+
+.bracket-team:last-child {
+    border-bottom: none;
+}
+
+.bracket-team.winner {
+    background: rgba(0, 255, 195, 0.1);
+    color: #00ffc3;
+}
+
+.bracket-team.loser {
+    background: rgba(255, 59, 48, 0.05);
+    color: #ff6b6b;
+}
+
+.team-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.team-name {
+    font-weight: bold;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 3px;
+}
+
+.team-score {
+    color: #888;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.team-strength-small {
+    color: #666;
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+/* Соединительные линии */
+.connector {
+    position: absolute;
+    z-index: 1;
+}
+
+.connector-right {
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 2px;
+    background: #00ffc3;
+}
+
+.connector-right::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 2px;
+    background: #00ffc3;
+}
+
+.connector-vertical {
+    position: absolute;
+    right: -30px;
+    width: 2px;
+    background: #00ffc3;
+}
+
+/* Для соединения матчей внутри раунда */
+.match-connector {
+    position: absolute;
+    width: 30px;
+    height: 2px;
+    background: #00ffc3;
+    right: -30px;
+    top: 50%;
+    z-index: 1;
+}
+
+/* Индикатор статуса матча */
+.match-status-indicator {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #2d2f36;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    z-index: 3;
+}
+
+.match-status-indicator.completed {
+    background: #00ffc3;
+    color: #000;
+}
+
+.match-status-indicator.pending {
+    background: #ffa500;
+    color: #000;
+}
+
+/* Итоговый раунд (финал) */
+.final-round {
+    justify-content: center;
+}
+
+.final-match .match-container {
+    width: 250px;
+    border-width: 3px;
+    border-color: #ffd700;
+}
+
+.final-match .match-header {
+    background: linear-gradient(90deg, #ffd700, #ff8c00);
+    color: #000;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+/* Пустой слот */
+.empty-slot {
+    background: rgba(45, 47, 54, 0.3);
+    border: 1px dashed #2d2f36;
+    border-radius: 8px;
+    width: 200px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-style: italic;
+}
+
+/* Информация о матче */
+.match-info {
+    position: absolute;
+    bottom: -25px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #888;
+    font-size: 11px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .tournament-bracket {
+        min-width: 800px;
+    }
+    
+    .match-container {
+        width: 160px;
+    }
+    
+    .bracket-team {
+        padding: 8px 10px;
+    }
+    
+    .team-name {
+        font-size: 12px;
+    }
+}
+
+/* Кнопка сохранения результата для админа */
+.admin-match-controls {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1d24;
+    padding: 5px 10px;
+    border-radius: 15px;
+    border: 1px solid #00ffc3;
+    display: flex;
+    gap: 5px;
+    z-index: 3;
+}
+
+.admin-btn {
+    background: linear-gradient(90deg, #00ffc3, #0078ff);
+    color: #000;
+    border: none;
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.admin-btn:hover {
+    opacity: 0.9;
+}
+
+/* Модальное окно для ввода результата */
+.result-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: #1a1d24;
+    border: 2px solid #00ffc3;
+    border-radius: 10px;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+}
+
+.modal-header {
+    color: #00ffc3;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.2em;
+}
+
+.modal-team {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    margin: 10px 0;
+    background: #12141a;
+    border-radius: 6px;
+    border: 1px solid #2d2f36;
+}
+
+.modal-team.selected {
+    border-color: #00ffc3;
+    background: rgba(0, 255, 195, 0.1);
+}
+
+.score-input {
+    width: 60px;
+    padding: 8px;
+    background: #12141a;
+    border: 1px solid #2d2f36;
+    color: #f0f0f0;
+    border-radius: 4px;
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.modal-btn.confirm {
+    background: linear-gradient(90deg, #00ffc3, #0078ff);
+    color: #000;
+}
+
+.modal-btn.cancel {
+    background: #2d2f36;
+    color: #f0f0f0;
+}
+
+
+    /* Обновленные стили для соединительных линий */
+    .match-connectors {
+        position: absolute;
+        top: 50%;
+        right: -20px;
+        width: 20px;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    .horizontal-line {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        width: 20px;
+        height: 2px;
+        background: #00ffc3;
+        transform: translateY(-50%);
+    }
+
+    .vertical-line {
+        position: absolute;
+        right: 0;
+        width: 2px;
+        background: #00ffc3;
+        top: 50%;
+        transform: translateY(0);
+    }
+    
+    /* Для матчей в паре */
+    .bracket-match {
+        position: relative;
+        margin: 20px 0;
+        min-height: 120px;
+    }
+    
+    .final-match {
+        margin: 40px 0;
+    }
+
+
+
+
+
+/* ====== СТИЛИ ДЛЯ СТРАНИЦЫ ВЫБОРА ТУРНИРА С КАРТОЧКАМИ ====== */
+
+/* Компактная форма */
+.compact-form-wrapper {
+    background: linear-gradient(145deg, #1a1d24, #12141a);
+    border: 2px solid #2d2f36;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 500px;
+}
+
+.form-group {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    color: #f0f0f0;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-select {
+    width: 100%;
+    padding: 10px 12px;
+    background: #12141a;
+    border: 1px solid #2d2f36;
+    color: #f0f0f0;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+    font-family: 'Orbitron', sans-serif;
+    box-sizing: border-box;
+}
+
+.form-select:focus {
+    border-color: #00ffc3;
+    box-shadow: 0 0 8px #00ffc3;
+}
+
+.compact-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #00ffc3, #0078ff);
+    color: #000;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+}
+
+.compact-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 15px #00ffc3;
+    color: #fff;
+}
+
+/* Сетка турниров 2x3 */
+.tournaments-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* Карточка турнира */
+.tournament-card-compact {
+    background: linear-gradient(145deg, #1a1d24, #12141a);
+    border: 2px solid #2d2f36;
+    border-radius: 10px;
+    padding: 18px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+}
+
+.tournament-card-compact:hover {
+    border-color: #00ffc3;
+    box-shadow: 0 0 20px rgba(0, 255, 195, 0.3);
+    transform: translateY(-5px);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.tournament-name {
+    color: #00ffc3;
+    font-size: 1em;
+    font-weight: bold;
+    margin: 0;
+    flex: 1;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.tournament-status {
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-left: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.status-upcoming {
+    background: rgba(255, 193, 7, 0.15);
+    color: #ffc107;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.status-ongoing {
+    background: rgba(0, 255, 195, 0.15);
+    color: #00ffc3;
+    border: 1px solid rgba(0, 255, 195, 0.3);
+}
+
+.status-finished {
+    background: rgba(108, 117, 125, 0.15);
+    color: #6c757d;
+    border: 1px solid rgba(108, 117, 125, 0.3);
+}
+
+.tournament-dates {
+    color: #888;
+    font-size: 0.85em;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.tournament-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin: 12px 0;
+    padding-top: 12px;
+    border-top: 1px solid #2d2f36;
+}
+
+.stat-item {
+    text-align: center;
+    flex: 1;
+}
+
+.stat-value {
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 1.2em;
+    display: block;
+    line-height: 1;
+}
+
+.stat-label {
+    color: #888;
+    font-size: 0.8em;
+    margin-top: 3px;
+}
+
+/* Кнопка "Смотреть сетку" - ИСПРАВЛЕННАЯ */
+.view-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(90deg, #00ffc3, #0078ff);
+    color: #000;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    margin-top: auto; /* Прижимаем кнопку к низу карточки */
+    /* Центрируем по горизонтали */
+    align-self: center; /* Это выравнивает кнопку по центру внутри flex-контейнера */
+    max-width: 100%; /* Ограничиваем максимальную ширину */
+}
+
+.view-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px #00ffc3;
+    color: #fff;
+}
+
+/* Заголовок раздела */
+.section-subtitle {
+    text-align: center;
+    color: #00ffc3;
+    margin: 30px 0 15px 0;
+    font-size: 1.2em;
+    text-shadow: 0 0 6px #00ffc3;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .tournaments-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .tournament-card-compact {
+        min-height: 170px;
+    }
+    
+    .compact-form-wrapper {
+        padding: 20px;
+    }
+}
+
+
+
+/* ====== СТИЛИ ДЛЯ СТРАНИЦЫ СОЗДАНИЯ ТУРНИРА ====== */
+
+/* Форма создания турнира */
+.tournament-form-container {
+    background: linear-gradient(145deg, #1a1d24, #12141a);
+    border: 2px solid #2d2f36;
+    border-radius: 12px;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 500px;
+}
+
+.tournament-form-container h2 {
+    text-align: center;
+    color: #00ffc3;
+    text-shadow: 0 0 8px #00ffc3;
+    margin-bottom: 25px;
+    font-size: 1.5em;
+}
+
+.tournament-form-container label {
+    display: block;
+    color: #f0f0f0;
+    margin-bottom: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    width: 100%;
+}
+
+.tournament-form-container input[type="text"],
+.tournament-form-container input[type="date"] {
+    width: 100%;
+    padding: 10px 12px;
+    background: #12141a;
+    border: 1px solid #2d2f36;
+    color: #f0f0f0;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+    margin-top: 5px;
+    box-sizing: border-box;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.tournament-form-container input[type="text"]:focus,
+.tournament-form-container input[type="date"]:focus {
+    border-color: #00ffc3;
+    box-shadow: 0 0 8px #00ffc3;
+}
+
+.tournament-form-container button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #00ffc3, #0078ff);
+    color: #000;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.tournament-form-container button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 15px #00ffc3;
+    color: #fff;
+}
+
+/* Сообщения */
+.tournament-form-container .success,
+.tournament-form-container .error {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.tournament-form-container .success {
+    background: rgba(0, 255, 195, 0.1);
+    border: 1px solid rgba(0, 255, 195, 0.3);
+    color: #00ffc3;
+}
+
+.tournament-form-container .error {
+    background: rgba(255, 59, 48, 0.1);
+    border: 1px solid rgba(255, 59, 48, 0.3);
+    color: #ff3b30;
+}
+
+/* Специальные стили для дат */
+.tournament-form-container input[type="date"] {
+    cursor: pointer;
+}
+
+.tournament-form-container input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(0.8);
+    cursor: pointer;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .tournament-form-container {
+        padding: 20px;
+        margin: 15px;
+    }
+    
+    .tournament-form-container h2 {
+        font-size: 1.3em;
+    }
+}
+
+
+
+
+
+
+
+/* ====== СТИЛИ ДЛЯ СТРАНИЦЫ СПИСКА ТУРНИРОВ С ВЕРТИКАЛЬНЫМ СКРОЛЛОМ ====== */
+
+/* Контейнер для списка турниров */
+.tournament-list-container {
+    background: linear-gradient(145deg, #1a1d24, #12141a);
+    border: 2px solid #2d2f36;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 900px;
+}
+
+.tournament-list-container h2 {
+    text-align: center;
+    color: #00ffc3;
+    text-shadow: 0 0 8px #00ffc3;
+    margin-bottom: 25px;
+    font-size: 1.5em;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #2d2f36;
+}
+
+/* Заголовок таблицы (отдельно от скролла) */
+.tournament-table-header-container {
+    background: rgba(0, 255, 195, 0.1);
+    border: 1px solid #2d2f36;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.tournament-table-header {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* Фиксированная ширина колонок */
+}
+
+.tournament-table-header th {
+    padding: 12px 15px;
+    text-align: left;
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #00ffc3;
+}
+
+/* Центрируем последний заголовок */
+.tournament-table-header th:last-child {
+    text-align: center;
+}
+
+/* Контейнер таблицы с вертикальным скроллом (БЕЗ ЗАГОЛОВКОВ) */
+.tournament-scroll-container {
+    max-height: 600px; /* Фиксированная высота для скролла */
+    overflow-y: auto;
+    margin-bottom: 20px;
+    border: 1px solid #2d2f36;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    background: rgba(18, 20, 26, 0.5);
+}
+
+/* Стилизация скроллбара */
+.tournament-scroll-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.tournament-scroll-container::-webkit-scrollbar-track {
+    background: #12141a;
+    border-radius: 4px;
+}
+
+.tournament-scroll-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00ffc3, #0078ff);
+    border-radius: 4px;
+}
+
+.tournament-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00d4aa, #0066cc);
+}
+
+/* Тело таблицы (внутри скролла) */
+.tournament-table-body {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* Фиксированная ширина колонок */
+}
+
+.tournament-table-body tbody tr {
+    border-bottom: 1px solid #2d2f36;
+    transition: all 0.3s ease;
+}
+
+.tournament-table-body tbody tr:hover {
+    background: rgba(0, 255, 195, 0.05);
+}
+
+.tournament-table-body td {
+    padding: 12px 15px;
+    color: #f0f0f0;
+    font-size: 14px;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+
+/* Центрируем последнюю ячейку (кнопки) */
+.tournament-table-body td:last-child {
+    text-align: center;
+}
+
+/* Распределение ширины колонок (синхронизация с заголовком) */
+.tournament-table-header th:nth-child(1),
+.tournament-table-body td:nth-child(1) {
+    width: 35%; /* Название турнира */
+}
+
+.tournament-table-header th:nth-child(2),
+.tournament-table-body td:nth-child(2) {
+    width: 20%; /* Дата начала */
+}
+
+.tournament-table-header th:nth-child(3),
+.tournament-table-body td:nth-child(3) {
+    width: 20%; /* Дата окончания */
+}
+
+.tournament-table-header th:nth-child(4),
+.tournament-table-body td:nth-child(4) {
+    width: 25%; /* Действия */
+}
+
+/* Ячейки с датами */
+.date-cell {
+    color: #888;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Кнопка действия */
+.tournament-action-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background: linear-gradient(90deg, #00ffc3, #0078ff);
+    color: #000;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 13px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    min-width: 140px;
+}
+
+.tournament-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px #00ffc3;
+    color: #fff;
+}
+
+/* Заголовок турнира */
+.tournament-title {
+    color: #ffffff;
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+}
+
+/* Контейнер для названия и статуса */
+.tournament-name-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0; /* Важно для правильного обрезания текста */
+}
+
+/* Статус турнира */
+.tournament-status {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-left: 8px;
+    flex-shrink: 0; /* Не позволяет статусу сжиматься */
+}
+
+.status-active {
+    background: rgba(0, 255, 195, 0.15);
+    color: #00ffc3;
+    border: 1px solid rgba(0, 255, 195, 0.3);
+}
+
+.status-upcoming {
+    background: rgba(255, 193, 7, 0.15);
+    color: #ffc107;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.status-finished {
+    background: rgba(108, 117, 125, 0.15);
+    color: #6c757d;
+    border: 1px solid rgba(108, 117, 125, 0.3);
+}
+
+/* Сообщение об отсутствии турниров */
+.no-tournaments-message {
+    text-align: center;
+    color: #888;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid #2d2f36;
+    margin: 20px 0;
+    font-style: italic;
+}
+
+/* Адаптивность таблицы */
+@media (max-width: 768px) {
+    .tournament-list-container {
+        padding: 15px;
+        margin: 10px;
+    }
+    
+    .tournament-scroll-container {
+        max-height: 300px;
+    }
+    
+    .tournament-table-header th,
+    .tournament-table-body td {
+        padding: 10px 12px;
+    }
+    
+    .tournament-action-btn {
+        min-width: 120px;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    /* На планшетах меняем пропорции колонок */
+    .tournament-table-header th:nth-child(1),
+    .tournament-table-body td:nth-child(1) {
+        width: 40%;
+    }
+    
+    .tournament-table-header th:nth-child(2),
+    .tournament-table-body td:nth-child(2),
+    .tournament-table-header th:nth-child(3),
+    .tournament-table-body td:nth-child(3) {
+        width: 15%;
+    }
+    
+    .tournament-table-header th:nth-child(4),
+    .tournament-table-body td:nth-child(4) {
+        width: 30%;
+    }
+}
+
+@media (max-width: 600px) {
+    /* На маленьких экранах - горизонтальный скролл */
+    .tournament-list-container {
+        overflow-x: auto;
+    }
+    
+    .tournament-table-header,
+    .tournament-table-body {
+        min-width: 500px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tournament-list-container h2 {
+        font-size: 1.3em;
+    }
+    
+    .tournament-title {
+        max-width: 120px;
+    }
+}
+
+
+
+
+
+/* ====== СТИЛИ ДЛЯ СТРАНИЦЫ УЧАСТНИКОВ ТУРНИРА ====== */
+
+/* Контейнер участников */
+.participants-container {
+    background: linear-gradient(145deg, #1a1d24, #12141a);
+    border: 2px solid #2d2f36;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 800px;
+}
+
+.participants-container h2 {
+    text-align: center;
+    color: #00ffc3;
+    text-shadow: 0 0 8px #00ffc3;
+    margin-bottom: 25px;
+    font-size: 1.5em;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #2d2f36;
+}
+
+/* Статистика участников - 4 В ОДНУ СТРОКУ */
+.participants-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 колонки вместо 3 */
+    gap: 10px; /* Уменьшаем отступы */
+    margin-bottom: 25px;
+    padding: 12px 15px; /* Уменьшаем вертикальные отступы */
+    background: rgba(18, 20, 26, 0.8);
+    border-radius: 8px;
+    border: 1px solid #2d2f36;
+}
+
+.stat-box {
+    text-align: center;
+    padding: 5px 8px; /* Уменьшаем отступы внутри */
+    min-width: 0; /* Важно для предотвращения переполнения */
+}
+
+.stat-number {
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 1.6em; /* Немного уменьшаем размер */
+    display: block;
+    line-height: 1;
+    white-space: nowrap; /* Предотвращаем перенос чисел */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stat-label {
+    color: #888;
+    font-size: 0.85em; /* Уменьшаем размер текста */
+    margin-top: 3px;
+    white-space: nowrap; /* Предотвращаем перенос текста */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Заголовок таблицы (отдельно от скролла) */
+.table-header-container {
+    background: rgba(0, 255, 195, 0.1);
+    border: 1px solid #2d2f36;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.table-header {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-header th {
+    padding: 12px 15px;
+    text-align: left;
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #00ffc3;
+}
+
+/* Центрируем заголовок рейтинга */
+.table-header th:last-child {
+    text-align: center;
+}
+
+/* Контейнер таблицы с вертикальным скроллом (БЕЗ ЗАГОЛОВКОВ) */
+.table-scroll-container {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    border: 1px solid #2d2f36;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    background: rgba(18, 20, 26, 0.5);
+}
+
+/* Стилизация скроллбара */
+.table-scroll-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.table-scroll-container::-webkit-scrollbar-track {
+    background: #12141a;
+    border-radius: 4px;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00ffc3, #0078ff);
+    border-radius: 4px;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00d4aa, #0066cc);
+}
+
+/* Тело таблицы (внутри скролла) */
+.table-body {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-body tbody tr {
+    border-bottom: 1px solid #2d2f36;
+    transition: all 0.3s ease;
+}
+
+.table-body tbody tr:hover {
+    background: rgba(0, 255, 195, 0.05);
+}
+
+.table-body td {
+    padding: 12px 15px;
+    color: #f0f0f0;
+    font-size: 14px;
+    vertical-align: middle;
+    /* Синхронизация ширины колонок с заголовком */
+    box-sizing: border-box;
+}
+
+/* Никнейм участника */
+.participant-nickname {
+    color: #ffffff;
+    font-weight: bold;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+}
+
+/* Рейтинг участника */
+.participant-rating {
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 15px;
+    text-align: center;
+    min-width: 100px;
+    display: block;
+}
+
+/* Важно: синхронизация ширины колонок */
+.table-header,
+.table-body {
+    table-layout: fixed; /* Фиксированная ширина колонок */
+}
+
+.table-header th:first-child,
+.table-body td:first-child {
+    width: 70%; /* Ширина для никнейма */
+}
+
+.table-header th:last-child,
+.table-body td:last-child {
+    width: 30%; /* Ширина для рейтинга */
+}
+
+/* Сообщение об отсутствии участников */
+.no-participants-message {
+    text-align: center;
+    color: #888;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid #2d2f36;
+    margin: 20px 0;
+    font-style: italic;
+}
+
+/* Контейнер для кнопки */
+.button-container {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #2d2f36;
+}
+
+/* Кнопка "Показать команды" */
+.show-teams-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: linear-gradient(90deg, #00ffc3, #0078ff);
+    color: #000;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    min-width: 160px;
+}
+
+.show-teams-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px #00ffc3;
+    color: #fff;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .participants-container {
+        padding: 15px;
+        margin: 10px;
+    }
+    
+    .table-scroll-container {
+        max-height: 300px;
+    }
+    
+    .table-header th,
+    .table-body td {
+        padding: 10px 12px;
+    }
+    
+    .participant-nickname {
+        max-width: 200px;
+    }
+    
+    .show-teams-btn {
+        min-width: 140px;
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+    
+    .participants-stats {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        padding: 10px 12px;
+    }
+    
+    .stat-number {
+        font-size: 1.4em;
+    }
+    
+    .stat-label {
+        font-size: 0.8em;
+    }
+}
+
+@media (max-width: 600px) {
+    /* На маленьких экранах статистика в 2 строки по 2 колонки */
+    .participants-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    /* На мобильных меняем пропорции колонок */
+    .table-header th:first-child,
+    .table-body td:first-child {
+        width: 60%;
+    }
+    
+    .table-header th:last-child,
+    .table-body td:last-child {
+        width: 40%;
+    }
+}
+
+@media (max-width: 480px) {
+    .participants-container h2 {
+        font-size: 1.3em;
+    }
+    
+    .participant-nickname {
+        max-width: 150px;
+    }
+    
+    .participants-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .stat-number {
+        font-size: 1.3em;
+    }
+    
+    .stat-label {
+        font-size: 0.75em;
+    }
+}
+
+
+
+
+/* ====== СТИЛИ ДЛЯ СТРАНИЦЫ ФОРМИРОВАНИЯ КОМАНД С ВЕРТИКАЛЬНЫМ СКРОЛЛОМ ====== */
+
+/* Контейнер страницы формирования команд */
+.teams-formation-container {
+    background: linear-gradient(145deg, #1a1d24, #12141a);
+    border: 2px solid #2d2f36;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 900px;
+}
+
+.teams-formation-container h2 {
+    text-align: center;
+    color: #00ffc3;
+    text-shadow: 0 0 8px #00ffc3;
+    margin-bottom: 25px;
+    font-size: 1.5em;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #2d2f36;
+}
+
+/* Заголовок неоновый */
+.neon-title {
+    color: #00ffc3;
+    text-shadow: 0 0 8px #00ffc3;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.8em;
+}
+
+/* Контейнер для кнопок выбора способа формирования - КНОПКИ РЯДОМ */
+.formation-options {
+    display: flex;
+    justify-content: center;
+    gap: 40px; /* Увеличиваем расстояние между кнопками */
+    margin: 30px 0 40px 0;
+    align-items: center;
+}
+
+/* Стили для форм с кнопками */
+.formation-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    max-width: 220px;
+}
+
+/* Кнопки формирования команд */
+.formation-btn {
+    padding: 14px 28px;
+    background: linear-gradient(90deg, #00ffc3, #0078ff);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Orbitron', sans-serif;
+    width: 100%; /* Занимает всю ширину формы */
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 255, 195, 0.2);
+}
+
+.formation-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 255, 195, 0.4);
+    color: #fff;
+}
+
+/* Метки под кнопками */
+.formation-label {
+    color: #888;
+    font-size: 13px;
+    text-align: center;
+    width: 100%;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+/* Контейнер для сформированных команд */
+.teams-display-container {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 2px solid #2d2f36;
+}
+
+.teams-display-container h3 {
+    text-align: center;
+    color: #00ffc3;
+    margin-bottom: 20px;
+    font-size: 1.4em;
+    text-shadow: 0 0 6px #00ffc3;
+}
+
+/* Контейнер с вертикальным скроллом для карточек команд */
+.teams-scroll-container {
+    max-height: 500px; /* Фиксированная высота для скролла */
+    overflow-y: auto;
+    padding: 5px; /* Добавляем немного отступа для скроллбара */
+}
+
+/* Стилизация скроллбара */
+.teams-scroll-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.teams-scroll-container::-webkit-scrollbar-track {
+    background: #12141a;
+    border-radius: 4px;
+}
+
+.teams-scroll-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00ffc3, #0078ff);
+    border-radius: 4px;
+}
+
+.teams-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00d4aa, #0066cc);
+}
+
+/* Сетка команд внутри скролл-контейнера */
+/* Сетка команд внутри скролл-контейнера - ИЗМЕНЕНО НА 2 КОЛОНКИ */
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Две колонки вместо auto-fill */
+    gap: 20px;
+    padding-right: 5px; /* Компенсируем ширину скроллбара */
+}
+
+@media (max-width: 768px) {
+    .teams-grid {
+        grid-template-columns: 1fr; /* На мобильных одна колонка */
+        gap: 15px;
+    }
+}
+/* Карточка команды - ДЕЛАЕМ КЛИКАБЕЛЬНОЙ */
+.team-card {
+    background: linear-gradient(145deg, rgba(26, 29, 36, 0.9), rgba(18, 20, 26, 0.9));
+    border: 2px solid #2d2f36;
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: 280px; /* Фиксируем минимальную высоту карточки */
+    cursor: pointer; /* Курсор указатель */
+    text-decoration: none; /* Убираем подчеркивание */
+    display: block; /* Делаем блочным элементом */
+    color: inherit; /* Наследуем цвет текста */
+}
+
+.team-card:hover {
+    border-color: #00ffc3;
+    box-shadow: 0 0 20px rgba(0, 255, 195, 0.3);
+    transform: translateY(-5px);
+    text-decoration: none; /* Убираем подчеркивание при наведении */
+    color: inherit; /* Сохраняем цвет текста */
+}
+
+/* Заголовок команды */
+.team-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2d2f36;
+}
+
+.team-card-title {
+    color: #00ffc3;
+    font-size: 1.2em;
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    margin: 0;
+}
+
+/* Сила команды */
+.team-strength {
+    background: rgba(0, 255, 195, 0.1);
+    border: 1px solid #00ffc3;
+    border-radius: 20px;
+    padding: 4px 12px;
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 12px;
+    white-space: nowrap;
+    margin-left: 10px;
+    flex-shrink: 0;
+}
+
+/* Таблица игроков в карточке */
+.team-players-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.team-players-table th {
+    padding: 8px 10px;
+    text-align: left;
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #2d2f36;
+}
+
+.team-players-table td {
+    padding: 8px 10px;
+    color: #f0f0f0;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(45, 47, 54, 0.5);
+}
+
+.team-players-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Имя игрока */
+.player-nickname {
+    color: #ffffff;
+    font-weight: 500;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Рейтинг игрока */
+.player-rating {
+    color: #00ffc3;
+    font-weight: bold;
+    text-align: center;
+    min-width: 60px;
+}
+
+/* Индикатор редактирования (необязательно, но полезно) */
+.edit-indicator {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    color: #888;
+    font-size: 11px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.team-card:hover .edit-indicator {
+    opacity: 1;
+}
+
+/* Сообщение об отсутствии команд */
+.no-teams-message {
+    text-align: center;
+    color: #888;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid #2d2f36;
+    margin: 20px 0;
+    font-style: italic;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .teams-formation-container {
+        padding: 20px;
+        margin: 15px;
+    }
+    
+    .neon-title {
+        font-size: 1.5em;
+    }
+    
+    .formation-options {
+        flex-direction: column; /* На мобильных кнопки в колонку */
+        gap: 20px;
+        align-items: stretch;
+    }
+    
+    .formation-form {
+        max-width: 100%;
+    }
+    
+    .formation-btn {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 15px;
+    }
+    
+    .teams-scroll-container {
+        max-height: 400px;
+    }
+    
+    .teams-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .team-card {
+        padding: 15px;
+        min-height: 260px;
+    }
+    
+    .team-card-title {
+        font-size: 1.1em;
+    }
+}
+
+@media (max-width: 480px) {
+    .neon-title {
+        font-size: 1.3em;
+    }
+    
+    .teams-formation-container h2 {
+        font-size: 1.3em;
+    }
+    
+    .teams-display-container h3 {
+        font-size: 1.2em;
+    }
+    
+    .player-nickname {
+        max-width: 120px;
+    }
+    
+    .team-strength {
+        font-size: 11px;
+        padding: 3px 8px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+/* ====== СТИЛИ ДЛЯ СТРАНИЦЫ АВТОМАТИЧЕСКОГО ФОРМИРОВАНИЯ КОМАНД С ВЕРТИКАЛЬНЫМ СКРОЛЛОМ ====== */
+
+/* Контейнер страницы автоматического формирования */
+.auto-teams-container {
+    background: linear-gradient(145deg, #1a1d24, #12141a);
+    border: 2px solid #2d2f36;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 1000px;
+}
+
+.auto-teams-container h2 {
+    text-align: center;
+    color: #00ffc3;
+    text-shadow: 0 0 8px #00ffc3;
+    margin-bottom: 30px;
+    font-size: 1.6em;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #2d2f36;
+}
+
+/* Статистика формирования */
+.formation-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+    padding: 15px;
+    background: rgba(18, 20, 26, 0.8);
+    border-radius: 8px;
+    border: 1px solid #2d2f36;
+}
+
+.formation-stat {
+    text-align: center;
+    padding: 10px;
+}
+
+.stat-value-large {
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 1.8em;
+    display: block;
+    line-height: 1;
+}
+
+.stat-label-large {
+    color: #888;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+/* Контейнер для сетки команд с вертикальным скроллом */
+.teams-scroll-wrapper {
+    max-height: 500px; /* Фиксированная высота для скролла */
+    overflow-y: auto;
+    margin-bottom: 30px;
+    border: 1px solid #2d2f36;
+    border-radius: 8px;
+    background: rgba(18, 20, 26, 0.5);
+    padding: 5px; /* Для скроллбара */
+}
+
+/* Стилизация скроллбара */
+.teams-scroll-wrapper::-webkit-scrollbar {
+    width: 8px;
+}
+
+.teams-scroll-wrapper::-webkit-scrollbar-track {
+    background: #12141a;
+    border-radius: 4px;
+}
+
+.teams-scroll-wrapper::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00ffc3, #0078ff);
+    border-radius: 4px;
+}
+
+.teams-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00d4aa, #0066cc);
+}
+
+/* Сетка команд внутри скролл-контейнера - ИЗМЕНЕНО НА 2 КОЛОНКИ */
+.auto-teams-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Две колонки вместо auto-fill */
+    gap: 20px;
+    padding-right: 5px; /* Компенсируем ширину скроллбара */
+}
+
+@media (max-width: 768px) {
+    .auto-teams-grid {
+        grid-template-columns: 1fr; /* На мобильных одна колонка */
+        gap: 15px;
+    }
+}
+/* Карточка автоматически сформированной команды */
+.auto-team-card {
+    background: linear-gradient(145deg, rgba(26, 29, 36, 0.9), rgba(18, 20, 26, 0.9));
+    border: 2px solid #2d2f36;
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: 280px; /* Фиксируем минимальную высоту */
+}
+
+.auto-team-card:hover {
+    border-color: #00ffc3;
+    box-shadow: 0 0 20px rgba(0, 255, 195, 0.2);
+}
+
+/* Заголовок карточки команды */
+.auto-team-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2d2f36;
+}
+
+.auto-team-title {
+    color: #00ffc3;
+    font-size: 1.3em;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Средний рейтинг команды */
+.team-avg-rating {
+    background: rgba(0, 255, 195, 0.1);
+    border: 1px solid #00ffc3;
+    border-radius: 20px;
+    padding: 4px 12px;
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Таблица игроков */
+.auto-team-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.auto-team-table thead {
+    background: rgba(0, 255, 195, 0.05);
+}
+
+.auto-team-table th {
+    padding: 8px 10px;
+    text-align: left;
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #2d2f36;
+}
+
+.auto-team-table td {
+    padding: 8px 10px;
+    color: #f0f0f0;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(45, 47, 54, 0.3);
+}
+
+.auto-team-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Индикатор силы игрока */
+.player-strength-indicator {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.player-high { background: #00ffc3; }
+.player-medium { background: #ffc107; }
+.player-low { background: #ff4757; }
+
+/* Форма сохранения - ТЕПЕРЬ СВЕРХУ */
+.save-form-container {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(0, 255, 195, 0.05);
+    border: 2px solid #2d2f36;
+    border-radius: 10px;
+}
+
+.save-form-container p {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+/* Кнопка сохранения */
+.save-teams-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: linear-gradient(90deg, #00ffc3, #0078ff);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Orbitron', sans-serif;
+    min-width: 200px;
+    box-shadow: 0 4px 10px rgba(0, 255, 195, 0.2);
+}
+
+.save-teams-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 195, 0.4);
+    color: #fff;
+}
+
+/* Блок невошедших игроков - ТЕПЕРЬ СНИЗУ */
+.leftover-players-container {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 71, 87, 0.05);
+    border: 2px solid #ff4757;
+    border-radius: 10px;
+}
+
+.leftover-title {
+    color: #ff4757;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.leftover-players {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.leftover-player {
+    background: rgba(255, 71, 87, 0.1);
+    border: 1px solid rgba(255, 71, 87, 0.3);
+    border-radius: 20px;
+    padding: 6px 12px;
+    color: #ff6b6b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.leftover-rating {
+    margin-left: 5px;
+    color: #ffc107;
+    font-weight: bold;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .auto-teams-container {
+        padding: 20px;
+        margin: 15px;
+    }
+    
+    .auto-teams-container h2 {
+        font-size: 1.4em;
+    }
+    
+    .formation-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 12px;
+    }
+    
+    .teams-scroll-wrapper {
+        max-height: 400px;
+    }
+    
+    .auto-teams-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .auto-team-card {
+        padding: 15px;
+        min-height: 260px;
+    }
+    
+    .save-form-container,
+    .leftover-players-container {
+        padding: 15px;
+    }
+    
+    .save-teams-btn {
+        min-width: 180px;
+        padding: 10px 25px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auto-teams-container h2 {
+        font-size: 1.3em;
+    }
+    
+    .auto-team-title {
+        font-size: 1.2em;
+    }
+    
+    .leftover-player {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+}
+
+
+
+
+
+
+
+/* ====== СТИЛИ ДЛЯ СТРАНИЦЫ РУЧНОГО ФОРМИРОВАНИЯ КОМАНД ====== */
+
+/* Контейнер страницы ручного формирования */
+.manual-teams-container {
+    background: linear-gradient(145deg, #1a1d24, #12141a);
+    border: 2px solid #2d2f36;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 1000px;
+}
+
+.manual-teams-container h2 {
+    text-align: center;
+    color: #00ffc3;
+    text-shadow: 0 0 8px #00ffc3;
+    margin-bottom: 30px;
+    font-size: 1.6em;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #2d2f36;
+}
+
+/* Статистика формирования */
+.manual-formation-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+    padding: 15px;
+    background: rgba(18, 20, 26, 0.8);
+    border-radius: 8px;
+    border: 1px solid #2d2f36;
+}
+
+.manual-formation-stat {
+    text-align: center;
+    padding: 10px;
+}
+
+.manual-stat-value {
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 1.8em;
+    display: block;
+    line-height: 1;
+}
+
+.manual-stat-label {
+    color: #888;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+/* Контейнер с вертикальным скроллом для команд */
+.manual-teams-scroll-wrapper {
+    max-height: 600px;
+    overflow-y: auto;
+    margin-bottom: 30px;
+    border: 1px solid #2d2f36;
+    border-radius: 8px;
+    background: rgba(18, 20, 26, 0.5);
+    padding: 5px;
+}
+
+/* Стилизация скроллбара */
+.manual-teams-scroll-wrapper::-webkit-scrollbar {
+    width: 8px;
+}
+
+.manual-teams-scroll-wrapper::-webkit-scrollbar-track {
+    background: #12141a;
+    border-radius: 4px;
+}
+
+.manual-teams-scroll-wrapper::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00ffc3, #0078ff);
+    border-radius: 4px;
+}
+
+.manual-teams-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00d4aa, #0066cc);
+}
+
+/* Сетка команд внутри скролл-контейнера - ИСПРАВЛЕНО */
+.manual-teams-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding-right: 5px;
+    /* Добавляем автоматическое выравнивание строк */
+    grid-auto-rows: minmax(min-content, max-content);
+    align-items: start; /* Выравниваем по верху */
+}
+
+/* Карточка команды для редактирования - ИСПРАВЛЕНО */
+.manual-team-card {
+    background: linear-gradient(145deg, rgba(26, 29, 36, 0.9), rgba(18, 20, 26, 0.9));
+    border: 2px solid #2d2f36;
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    /* УБИРАЕМ фиксированную min-height */
+    height: 100%; /* Занимает всю доступную высоту ячейки грида */
+    box-sizing: border-box; /* Учитываем padding в высоте */
+    display: flex;
+    flex-direction: column;
+}
+
+.manual-team-card:hover {
+    border-color: #00ffc3;
+    box-shadow: 0 0 20px rgba(0, 255, 195, 0.2);
+}
+
+/* Заголовок карточки команды с полем редактирования */
+.manual-team-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2d2f36;
+    flex-shrink: 0; /* Не сжимается */
+}
+
+.manual-team-title-input {
+    flex: 1;
+    background: rgba(18, 20, 26, 0.8);
+    border: 1px solid #2d2f36;
+    border-radius: 6px;
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 1.1em;
+    padding: 8px 12px;
+    font-family: 'Orbitron', sans-serif;
+    transition: all 0.3s ease;
+    min-width: 0; /* Важно для правильного сжатия */
+}
+
+.manual-team-title-input:focus {
+    outline: none;
+    border-color: #00ffc3;
+    box-shadow: 0 0 8px rgba(0, 255, 195, 0.3);
+    background: rgba(18, 20, 26, 1);
+}
+
+/* Сила команды */
+.manual-team-strength {
+    background: rgba(0, 255, 195, 0.1);
+    border: 1px solid #00ffc3;
+    border-radius: 20px;
+    padding: 4px 12px;
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 12px;
+    white-space: nowrap;
+    margin-left: 10px;
+    flex-shrink: 0;
+}
+
+/* Таблица игроков для редактирования - ИСПРАВЛЕНО */
+.manual-team-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    flex: 1; /* Занимает оставшееся пространство */
+    min-height: 0; /* Важно для правильного сжатия */
+}
+
+.manual-team-table thead {
+    background: rgba(0, 255, 195, 0.05);
+}
+
+.manual-team-table th {
+    padding: 8px 10px;
+    text-align: left;
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #2d2f36;
+}
+
+.manual-team-table td {
+    padding: 6px 10px;
+    color: #f0f0f0;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(45, 47, 54, 0.3);
+    vertical-align: middle;
+}
+
+.manual-team-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Стили для select и input в таблице */
+.player-select {
+    width: 100%;
+    background: rgba(18, 20, 26, 0.8);
+    border: 1px solid #2d2f36;
+    border-radius: 4px;
+    color: #f0f0f0;
+    font-size: 13px;
+    padding: 6px 8px;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.player-select:focus {
+    outline: none;
+    border-color: #00ffc3;
+    box-shadow: 0 0 5px rgba(0, 255, 195, 0.2);
+}
+
+.player-select option {
+    background: #12141a;
+    color: #f0f0f0;
+    padding: 8px;
+}
+
+.player-rating-input {
+    width: 70px;
+    background: rgba(18, 20, 26, 0.8);
+    border: 1px solid #2d2f36;
+    border-radius: 4px;
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 13px;
+    padding: 6px 8px;
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    box-sizing: border-box;
+}
+
+.player-rating-input:read-only {
+    background: rgba(18, 20, 26, 0.6);
+    color: #888;
+    cursor: not-allowed;
+}
+
+/* Индикатор позиции */
+.position-badge {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background: rgba(0, 255, 195, 0.1);
+    border: 1px solid #00ffc3;
+    border-radius: 50%;
+    color: #00ffc3;
+    font-weight: bold;
+    font-size: 12px;
+    text-align: center;
+    line-height: 24px;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+/* Форма сохранения */
+.manual-save-form-container {
+    text-align: center;
+    margin-top: 30px;
+    padding: 25px;
+    background: rgba(0, 255, 195, 0.05);
+    border: 2px solid #2d2f36;
+    border-radius: 10px;
+}
+
+.manual-save-form-container p {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 15px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+/* Кнопка сохранения */
+.manual-save-btn {
+    display: inline-block;
+    padding: 14px 35px;
+    background: linear-gradient(90deg, #00ffc3, #0078ff);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Orbitron', sans-serif;
+    min-width: 220px;
+    box-shadow: 0 4px 10px rgba(0, 255, 195, 0.2);
+}
+
+.manual-save-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 255, 195, 0.4);
+    color: #fff;
+}
+
+/* Свободные участники */
+.free-players-container {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 193, 7, 0.05);
+    border: 2px solid #ffc107;
+    border-radius: 10px;
+}
+
+.free-players-title {
+    color: #ffc107;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.free-players-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.free-player {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    border-radius: 20px;
+    padding: 6px 12px;
+    color: #ffc107;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.free-player-rating {
+    margin-left: 5px;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Адаптивность */
+@media (max-width: 992px) {
+    .manual-teams-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .manual-team-card {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .manual-teams-container {
+        padding: 20px;
+        margin: 15px;
+    }
+    
+    .manual-teams-container h2 {
+        font-size: 1.4em;
+    }
+    
+    .manual-formation-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        padding: 12px;
+    }
+    
+    .manual-teams-scroll-wrapper {
+        max-height: 500px;
+    }
+    
+    .manual-teams-grid {
+        grid-template-columns: 1fr; /* На мобильных одна колонка */
+        gap: 15px;
+    }
+    
+    .manual-team-card {
+        padding: 15px;
+    }
+    
+    .manual-team-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .manual-team-strength {
+        align-self: flex-start;
+        margin-left: 0;
+    }
+    
+    .manual-save-form-container,
+    .free-players-container {
+        padding: 15px;
+    }
+    
+    .manual-save-btn {
+        min-width: 180px;
+        padding: 12px 25px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .manual-teams-container h2 {
+        font-size: 1.3em;
+    }
+    
+    .manual-formation-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .manual-team-title-input {
+        font-size: 1em;
+    }
+    
+    .free-player {
+        font-size: 12px;
+        padding: 5px 10px;
+    }
+}
